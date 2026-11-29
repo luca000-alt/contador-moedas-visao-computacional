@@ -10,6 +10,11 @@ MOEDAS = {
     1.00: (27.0, "bimetalica"),
 }
 
+MOEDAS_ANTIGAS = {
+    0.10: (22.0, "prata"), #adicionei por que não tava reconhecendo a versão de prata antiga 
+
+}
+
 DIAMETRO_REFERENCIA_MM = 27.0   # moeda de R$ 1,00 usada na calibração
 TOLERANCIA_MM = 1.0             # erro máximo aceito no diâmetro
 CIRCULARIDADE_MIN = 0.80        # abaixo disso o objeto não é moeda

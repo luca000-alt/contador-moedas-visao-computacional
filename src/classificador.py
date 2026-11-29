@@ -40,7 +40,10 @@ def moeda_mais_proxima(d_mm, saturacao):
     """Escolhe a moeda de menor erro de diâmetro, compatível com a cor."""
     grupo = grupo_de_cor(saturacao)
     melhor, menor_erro = DESCONHECIDO, config.TOLERANCIA_MM
-    for valor, (diam, grupo_ref) in config.MOEDAS.items():
+    for valor, (diam, grupo_ref) in (
+    list(config.MOEDAS.items()) +
+    list(config.MOEDAS_ANTIGAS.items())
+):
         if grupo_ref != "bimetalica" and grupo_ref != grupo:
             continue
         erro = abs(d_mm - diam)
@@ -54,4 +57,5 @@ def classificar(contorno, imagem, px_por_mm):
     if circularidade(contorno) <= config.CIRCULARIDADE_MIN:
         return DESCONHECIDO
     d = diametro_mm(contorno, px_por_mm)
+    
     return moeda_mais_proxima(d, saturacao_media(contorno, imagem))
