@@ -5,7 +5,9 @@ import cv2
 from src.calibracao import calibrar_com_moeda_de_referencia
 from src.contador import anotar, contar
 from src.processamento import padronizar
-
+from src.cedulas import anotar_cedulas
+from src.classificador_cedulas import carregar_referencias
+from collections import Counter
 
 def parse():
     p = argparse.ArgumentParser(description=__doc__)
@@ -41,7 +43,7 @@ def modo_foto(args):
 
 
 def modo_camera(args):
-    cap = cv2.VideoCapture("http://192.168.0.3:8080/video")
+    cap = cv2.VideoCapture("http://192.168.0.4:8080/video")
     if not cap.isOpened():
         sys.exit("Erro: não foi possível abrir a câmera.")
     escala = args.px_por_mm
@@ -54,10 +56,32 @@ def modo_camera(args):
         limpo = quadro.copy()
         if escala:
             total, contagem, itens = contar(quadro, escala)
-            quadro = anotar(quadro, total, contagem, itens)
         else:
-            cv2.putText(quadro, "Calibre: 1 moeda de R$1 e tecle [c]", (10, 30),
-                        cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
+            total, contagem, itens = 0.0, Counter(), []
+
+        quadro, total_cedulas, contagem_cedulas = (
+            anotar_cedulas(quadro)
+        )
+
+        total_geral = round(total + total_cedulas, 2)
+
+        contagem_geral = contagem + contagem_cedulas
+
+        quadro = anotar(
+            quadro,
+            total_geral,
+            contagem_geral,
+            itens
+        )
+
+        if not escala:
+            cv2.putText(
+                quadro,
+                "Pressione C para calibrar moedas",
+                (10, 90),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.6, (0, 165, 255), 2
+            )
         cv2.imshow("Contador de moedas", quadro)
         tecla = cv2.waitKey(1) & 0xFF
         if tecla == ord("q"):
@@ -71,5 +95,6 @@ def modo_camera(args):
 
 
 if __name__ == "__main__":
+    carregar_referencias()
     args = parse()
     modo_foto(args) if args.imagem else modo_camera(args)
