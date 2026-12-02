@@ -43,7 +43,7 @@ def modo_foto(args):
 
 
 def modo_camera(args):
-    cap = cv2.VideoCapture("http://192.168.0.4:8080/video")
+    cap = cv2.VideoCapture("http://100.66.236.203:4747/video")
     if not cap.isOpened():
         sys.exit("Erro: não foi possível abrir a câmera.")
     escala = args.px_por_mm
