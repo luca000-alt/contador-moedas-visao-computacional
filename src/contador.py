@@ -1,4 +1,4 @@
-"""Soma dos valores e anotação da imagem (seção 4.4 da documentação)."""
+                                        # Soma dos valores e anotação da imagem 
 from collections import Counter
 
 import cv2
@@ -8,7 +8,7 @@ from .processamento import segmentar
 
 
 def contar(imagem, px_por_mm):
-    """Retorna (total, contagem_por_valor, lista de (contorno, valor))."""
+                                                                # Retorna (total, contagem_por_valor, lista de (contorno, valor))
     total, contagem, itens = 0.0, Counter(), []
     for contorno in segmentar(imagem):
         valor = classificar(contorno, imagem, px_por_mm)

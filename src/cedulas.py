@@ -18,7 +18,7 @@ def detectar_cedulas(imagem):
 
     cedulas = []
 
-    for contorno in segmentar(imagem):       #filtro 
+    for contorno in segmentar(imagem):       # filtro 
         area = cv2.contourArea(contorno)
         if area < area_minima:
             continue

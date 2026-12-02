@@ -1,4 +1,4 @@
-"""Parâmetros do sistema (ajuste aqui conforme os testes)."""
+# Parâmetros do sistema ajustar so se necessario apos testes 
 
 # valor (R$) -> (diâmetro em mm, grupo de cor)
 # grupos: "bronze", "prata", "bimetalica" (1,00: cor ignorada)
@@ -11,7 +11,7 @@ MOEDAS = {
 }
 
 MOEDAS_ANTIGAS = {
-    0.10: (22.0, "prata"), #adicionei por que não tava reconhecendo a versão de prata antiga 
+    0.10: (22.0, "prata"), # adicionei por que não tava reconhecendo a versão de prata antiga 
 
 }
 

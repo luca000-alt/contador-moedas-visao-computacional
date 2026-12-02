@@ -1,4 +1,4 @@
-"""Classificação de moedas (seção 4.2 da documentação)."""
+                            # Classificação de moedas 
 import math
 
 import cv2
@@ -18,13 +18,13 @@ def circularidade(contorno):
 
 
 def diametro_mm(contorno, px_por_mm):
-    """Diâmetro equivalente: 2 * raiz(área / pi), convertido para mm."""
+                                       # Diâmetro equivalente: 2 * raiz(área / pi), convertido para mm
     area = cv2.contourArea(contorno)
     return (2 * math.sqrt(area / math.pi)) / px_por_mm
 
 
 def saturacao_media(contorno, imagem):
-    """Saturação média (HSV) do miolo da moeda."""
+                                                        # Saturação média (HSV) do miolo da moeda
     mascara = np.zeros(imagem.shape[:2], np.uint8)
     cv2.drawContours(mascara, [contorno], -1, 255, -1)
     mascara = cv2.erode(mascara, np.ones((9, 9), np.uint8))
@@ -37,7 +37,7 @@ def grupo_de_cor(saturacao):
 
 
 def moeda_mais_proxima(d_mm, saturacao):
-    """Escolhe a moeda de menor erro de diâmetro, compatível com a cor."""
+                                                        # Escolhe a moeda de menor erro de diâmetro, compatível com a cor
     grupo = grupo_de_cor(saturacao)
     melhor, menor_erro = DESCONHECIDO, config.TOLERANCIA_MM
     for valor, (diam, grupo_ref) in (
@@ -53,7 +53,7 @@ def moeda_mais_proxima(d_mm, saturacao):
 
 
 def classificar(contorno, imagem, px_por_mm):
-    """Retorna o valor da moeda ou None (desconhecido => ignorado)."""
+                                                                        # Retorna o valor da moeda ou None (desconhecido => ignorado)
     if circularidade(contorno) <= config.CIRCULARIDADE_MIN:
         return DESCONHECIDO
     d = diametro_mm(contorno, px_por_mm)

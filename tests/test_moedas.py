@@ -1,4 +1,4 @@
-"""Testes com imagens sintéticas (escala fixa de 5 px/mm)."""
+                # Testes com imagens sintéticas (escala fixa de 5 px/mm)
 import os
 import sys
 
@@ -14,7 +14,7 @@ BRONZE, PRATA = (60, 120, 190), (190, 190, 190)
 
 
 def cena(moedas):
-    """moedas: lista de (diâmetro_mm, cor, (x, y))."""
+                                                            # moedas: lista de (diâmetro_mm, cor, (x, y))
     img = np.full((600, 960, 3), (40, 40, 40), np.uint8)
     for d, cor, centro in moedas:
         cv2.circle(img, centro, int(d * ESCALA / 2), cor, -1)
